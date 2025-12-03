@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Call Car Owner</title>
+  <style>
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f7f9fc,#eef5fb);}
+    .card{background:white;padding:28px;border-radius:16px;box-shadow:0 10px 30px rgba(20,30,60,0.08);text-align:center;max-width:420px;width:92%;}
+    h1{margin:0 0 10px;font-size:20px;color:#0b3a66;}
+    p{margin:0 0 18px;color:#4b5563;}
+    button{appearance:none;border:0;padding:14px 20px;border-radius:12px;font-size:18px;font-weight:600;cursor:pointer;outline:none;box-shadow:0 6px 18px rgba(11,58,102,0.12);}
+    .primary{background:linear-gradient(90deg,#0b69ff,#0066cc);color:white;}
+    .secondary{background:#f3f6fb;color:#0b3a66;margin-top:12px;}
+    .small{font-size:13px;color:#7b8794;margin-top:12px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-label="Call owner card">
+      <h1>Call the Car Owner</h1>
+      <p>Tap the button below to call. The number is not shown on this page.</p>
+
+      <button id="callBtn" class="primary">📞 CALL OWNER</button>
+
+      <div class="small">If the call doesn't start automatically, tap the button again.</div>
+    </div>
+  </div>
+
+  <script>
+    // --- OBfuscated phone number (Base64) ---
+    // This decodes to: +918929852289
+    const encoded = "KzkxIDg5Mjk4NTIyODk=";
+
+    function decodePhone(b64) {
+      try {
+        // decode base64 -> string -> remove any whitespace
+        const decoded = atob(b64).replace(/\s+/g, "");
+        // ensure it looks like a phone (very basic check)
+        if (/^\+?\d{8,15}$/.test(decoded.replace(/\s|\-/g,''))) return decoded;
+      } catch(e){
+        // fallback
+      }
+      return null;
+    }
+
+    const phone = decodePhone(encoded);
+
+    const callBtn = document.getElementById("callBtn");
+    callBtn.addEventListener("click", function () {
+      if (!phone) {
+        alert("Phone number unavailable.");
+        return;
+      }
+      // Create a tel: link and follow it to start call
+      const a = document.createElement("a");
+      a.href = `tel:${phone}`;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(()=> a.remove(), 2000);
+    });
+
+    // Optional: attempt to auto-focus for accessibility
+    callBtn.focus();
+  </script>
+</body>
+</html>
